@@ -297,6 +297,54 @@
   outline: 2px solid #a54c6d;
   outline-offset: 4px;
 }
+/* JOURNALISM CARD LAYOUT */
+
+#journalism .projects-grid {
+  align-items: stretch;
+}
+
+#journalism .project {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+#journalism .project-image {
+  flex-shrink: 0;
+}
+
+#journalism .project-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+#journalism .project-body > p:not(.smallcaps) {
+  margin-bottom: 18px;
+}
+
+#journalism .project-body > .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+@media (hover: hover) {
+  #journalism .project:hover {
+    transform: translateY(-6px);
+    box-shadow: 5px 8px 20px rgba(121, 62, 82, 0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #journalism .project {
+    transition: none;
+  }
+
+  #journalism .project:hover {
+    transform: none;
+  }
+}
 </style>
 </head>
 <body>
