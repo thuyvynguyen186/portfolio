@@ -1100,96 +1100,95 @@ if('IntersectionObserver'in window){
     '(prefers-reduced-motion: reduce)'
   ).matches;
 
-  if (reducedMotion) return;
-
-  /* Home entrance animation */
-  document.querySelector('.hero-copy')?.animate(
-    [
-      { opacity: 0, translate: '0 25px' },
-      { opacity: 1, translate: '0 0' }
-    ],
-    {
-      duration: 1000,
-      easing: 'ease-out'
-    }
-  );
-
-  if (!('IntersectionObserver' in window)) return;
 
   /* Scroll reveal animation */
-  const revealItems = document.querySelectorAll(
-    '.section-head, .timeline-item, .journey-stat, ' +
-    '.personal-photo, .gallery-heading, ' +
-    '.section article, .contact-card'
-  );
+if (!('IntersectionObserver' in window)) return;
 
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
+const revealItems = document.querySelectorAll(
+'.hero-copy, .section-head, .timeline-item, ' +
+'.journey-stat, .personal-photo, .gallery-heading, ' +
+'.section article, .contact-card'
+);
 
-      entry.target.animate(
-        [
-          { opacity: 0, translate: '0 30px' },
-          { opacity: 1, translate: '0 0' }
-        ],
-        {
-          duration: 850,
-          easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
-        }
-      );
+const revealAnimations = new WeakMap();
 
-      revealObserver.unobserve(entry.target);
-    });
-  }, { threshold: 0.1 });
+const revealObserver = new IntersectionObserver(entries => {
+entries.forEach(entry => {
+if (!entry.isIntersecting || entry.intersectionRatio < 0.1) return;
 
-  revealItems.forEach(item => {
-    revealObserver.observe(item);
-  });
+const element = entry.target;
+const isHero = element.matches('.hero-copy');
+
+revealAnimations.get(element)?.cancel();
+
+const animation = element.animate(
+  [
+    { opacity: 0, translate: isHero ? '0 25px' : '0 30px' },
+    { opacity: 1, translate: '0 0' }
+  ],
+  {
+    duration: isHero ? 1000 : 850,
+    easing: isHero ? 'ease-out' : 'cubic-bezier(0.22, 1, 0.36, 1)'
+  }
+);
+
+revealAnimations.set(element, animation);
+});
+}, { threshold: 0.1 });
+
+revealItems.forEach(item => {
+revealObserver.observe(item);
+});
 
   /* Animated statistics */
-  const counters = document.querySelectorAll(
-    '.journey-number, .counter'
-  );
+const counters = document.querySelectorAll(
+'.journey-number, .counter'
+);
 
-  const countObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
+const originalValues = new WeakMap();
+const runningFrames = new WeakMap();
 
-      const element = entry.target;
-      const original = element.textContent.trim();
-      const match = original.match(/^(\d+(?:\.\d+)?)(.*)$/);
+const countObserver = new IntersectionObserver(entries => {
+entries.forEach(entry => {
+if (!entry.isIntersecting || entry.intersectionRatio < 0.3) return;
 
-      countObserver.unobserve(element);
+const element = entry.target;
+const original = originalValues.get(element);
+const match = original.match(/^(\d+(?:\.\d+)?)(.*)$/);
 
-      if (!match) return;
+if (!match) return;
 
-      const target = Number(match[1]);
-      const suffix = match[2];
-      const decimals = (match[1].split('.')[1] || '').length;
-      const duration = 1800;
-      const start = performance.now();
+cancelAnimationFrame(runningFrames.get(element));
 
-      function update(now) {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
+const target = Number(match[1]);
+const suffix = match[2];
+const decimals = (match[1].split('.')[1] || '').length;
+const duration = 1800;
+const start = performance.now();
 
-        element.textContent =
-          (target * eased).toFixed(decimals) + suffix;
+function update(now) {
+  const progress = Math.min((now - start) / duration, 1);
+  const eased = 1 - Math.pow(1 - progress, 3);
 
-        if (progress < 1) {
-          requestAnimationFrame(update);
-        } else {
-          element.textContent = original;
-        }
-      }
+  element.textContent =
+    (target * eased).toFixed(decimals) + suffix;
 
-      requestAnimationFrame(update);
-    });
-  }, { threshold: 0.3 });
+  if (progress < 1) {
+    runningFrames.set(element, requestAnimationFrame(update));
+  } else {
+    element.textContent = original;
+    runningFrames.delete(element);
+  }
+}
 
-  counters.forEach(counter => {
-    countObserver.observe(counter);
-  });
+runningFrames.set(element, requestAnimationFrame(update));
+});
+}, { threshold: 0.3 });
+
+counters.forEach(counter => {
+originalValues.set(counter, counter.textContent.trim());
+countObserver.observe(counter);
+});
 })();
 /* PERSONAL PHOTO LIGHTBOX */
 (() => {
