@@ -26,7 +26,119 @@
 @media(max-width:900px){.wrap{width:calc(100% - 40px)}.nav{gap:15px}.hero-panel{gap:24px;padding:40px}.hero h1{font-size:clamp(56px,8vw,82px)}.about-grid{gap:28px}.section{padding:70px 0}.projects-grid{gap:12px}.project-body{padding:15px}.section-head{align-items:start;flex-direction:column;gap:12px}}
 @media(max-width:650px){.wrap{width:calc(100% - 30px)}.nav-wrap{min-height:62px}.brand{font-size:25px}.menu-btn{display:block}.nav{display:none;position:absolute;top:100%;left:0;right:0;padding:14px 20px 22px;background:var(--paper);border-bottom:1px solid var(--border);flex-direction:column;align-items:stretch;gap:5px}.nav.open{display:flex}.nav a{padding:10px!important}.nav a.active:after{display:none}.hero{padding:26px 0 25px}.hero-panel{grid-template-columns:1fr;padding:35px 24px 37px;gap:28px;text-align:center}.hero-copy .ribbon{transform:scale(.8) rotate(-7deg)}.hero h1{font-size:clamp(52px,13vw,76px)}.hero-subtitle{font-size:15px;margin:20px auto}.hero-actions{justify-content:center}.portrait{max-width:208px}.portrait-wrap{margin-top:4px}.portrait-wrap>.ribbon{left:calc(50% + 64px);transform:rotate(14deg) scale(.94)}.portrait-inner .monogram{font-size:70px}.cover-footer{justify-content:center;text-align:center}.cover-footer>span:last-child{display:none}.section{padding:59px 0}.about-grid,.projects-grid,.education-grid,.validation-grid{grid-template-columns:1fr}.about-letter{padding:28px}.skills-grid{gap:16px}.skill-column h3{font-size:23px}.skill-column li{font-size:13px}.timeline-item{grid-template-columns:1fr;gap:9px;padding:22px 0}.project-image{aspect-ratio:1.45}.project-image .title{font-size:40px}.project-body{padding:20px}.contact-section{padding:60px 0 70px}.contact-card{padding:38px 22px}.contact-info{flex-direction:column;align-items:center}footer .wrap{align-items:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-</style>
+/* PERSONAL PHOTO GALLERY */
+.personal-gallery {
+  background: #faedf1;
+  padding: 90px 0;
+}
+
+.gallery-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.gallery-heading h2 {
+  color: #793e52;
+  margin: 14px 0;
+}
+
+.gallery-heading p {
+  color: #886b75;
+}
+
+.personal-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 32px;
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 15px 12px;
+}
+
+.personal-photo {
+  position: relative;
+  margin: 0;
+  padding: 12px 12px 20px;
+  background: #fffcf8;
+  border: 1px solid #d8b3bf;
+  box-shadow: 5px 7px 0 #e9cbd5;
+  transform: rotate(-3deg);
+  transition: transform 0.4s ease,
+              box-shadow 0.4s ease;
+}
+
+.personal-photo:nth-child(even) {
+  transform: rotate(3deg);
+}
+
+.personal-photo:nth-child(3n) {
+  transform: rotate(-1deg);
+}
+
+.personal-photo::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 76px;
+  height: 25px;
+  background: rgba(216, 154, 178, 0.65);
+  transform: translateX(-50%) rotate(-5deg);
+  z-index: 2;
+}
+
+.personal-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center;
+}
+
+.personal-photo figcaption {
+  text-align: center;
+  padding-top: 18px;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 17px;
+  color: #793e52;
+}
+
+@media (hover: hover) {
+  .personal-photo:hover {
+    transform: rotate(0deg) translateY(-8px);
+    box-shadow: 0 14px 28px #793e5226;
+    z-index: 3;
+  }
+}
+
+@media (max-width: 768px) {
+  .personal-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .personal-gallery {
+    padding: 60px 0;
+  }
+
+  .personal-photo-grid {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+  }
+
+  .personal-photo {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .personal-photo {
+    transition: none;
+  }
+}</style>
 </head>
 <body>
 <header class="top">
@@ -551,6 +663,49 @@
    <article class="testimony"><h3>Awards &amp; activities</h3><p>[List a relevant achievement, award or extracurricular activity here. Hide this section if you do not have supporting items yet.]</p></article>
   </div>
  </div>
+</section>
+<section class="section personal-gallery" id="gallery">
+  <div class="wrap">
+    <div class="gallery-heading">
+      <p class="smallcaps">A little more about me</p>
+      <h2>Beyond the <i>words.</i></h2>
+      <p>A few moments from my life beyond the keyboard.</p>
+    </div>
+
+    <div class="personal-photo-grid">
+
+      <figure class="personal-photo">
+        <img src="personal-01.jpg" alt="A personal portrait with flowers" loading="lazy">
+        <figcaption>Little joys in life</figcaption>
+      </figure>
+
+      <figure class="personal-photo">
+        <img src="graduation.jpg" alt="My graduation day" loading="lazy">
+        <figcaption>A new chapter</figcaption>
+      </figure>
+
+      <figure class="personal-photo">
+        <img src="personal-02.jpg" alt="An evening in the city" loading="lazy">
+        <figcaption>Finding beauty everywhere</figcaption>
+      </figure>
+
+      <figure class="personal-photo">
+        <img src="goda-media.jpg" alt="A moment at GODA MEDIA" loading="lazy">
+        <figcaption>Growing as a storyteller</figcaption>
+      </figure>
+
+      <figure class="personal-photo">
+        <img src="personal-03.png" alt="A meaningful personal memory" loading="lazy">
+        <figcaption>Moments that matter</figcaption>
+      </figure>
+
+      <figure class="personal-photo">
+        <img src="personal-04.webp" alt="A portrait in traditional Vietnamese dress" loading="lazy">
+        <figcaption>A little piece of me</figcaption>
+      </figure>
+
+    </div>
+  </div>
 </section>
 <section class="contact-section" id="contact">
  <div class="wrap">
