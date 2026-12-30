@@ -344,6 +344,67 @@
   #journalism .project:hover {
     transform: none;
   }
+}/* CAREER TIMELINE */
+
+.timeline {
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 30px;
+  bottom: 30px;
+  left: 8px;
+  width: 1px;
+  background: #c991a7;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 36px;
+  transition: background 0.3s ease;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 36px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #f8e5eb;
+  border: 2px solid #a54c6d;
+  transition: background 0.3s ease;
+}
+
+.timeline-item:first-child::before {
+  background: #a54c6d;
+  box-shadow: 0 0 0 5px #e9cbd5;
+}
+
+@media (hover: hover) {
+  .timeline-item:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .timeline-item:hover::before {
+    background: #a54c6d;
+  }
+}
+
+@media (max-width: 650px) {
+  .timeline-item {
+    padding-left: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-item,
+  .timeline-item::before {
+    transition: none;
+  }
 }
 </style>
 </head>
