@@ -437,6 +437,39 @@
     margin-bottom: 30px;
   }
 }
+/* NEXT SECTION NAVIGATION */
+
+.section-next {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 36px;
+}
+
+.next-section-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 13px 22px;
+  border: 1px solid #a54c6d;
+  background: transparent;
+  color: #793e52;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.3s,
+              color 0.3s;
+}
+
+.next-section-btn:hover {
+  background: #793e52;
+  color: #fffaf6;
+}
+
+@media (max-width: 650px) {
+  .section-next {
+    justify-content: center;
+    margin-top: 28px;
+  }
+}
 </style>
 </head>
 <body>
@@ -1249,6 +1282,36 @@ if('IntersectionObserver'in window){
   window.addEventListener('resize', updateProgress);
 
   updateProgress();
+})();
+
+/* NEXT SECTION NAVIGATION */
+(() => {
+  const navigation = [
+    ['home', 'about', 'About me'],
+    ['about', 'experience', 'Experience'],
+    ['experience', 'work', 'My work'],
+    ['work', 'gallery', 'Beyond the words'],
+    ['gallery', 'contact', 'Contact']
+  ];
+
+  navigation.forEach(([current, next, label]) => {
+    const section = document.getElementById(current);
+
+    if (!section || !document.getElementById(next)) return;
+
+    const container = section.querySelector('.wrap') || section;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'section-next';
+
+    const button = document.createElement('a');
+    button.className = 'next-section-btn';
+    button.href = '#' + next;
+    button.textContent = 'Next: ' + label + ' →';
+
+    wrapper.appendChild(button);
+    container.appendChild(wrapper);
+  });
 })();
 </script>
 </body>
