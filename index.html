@@ -1088,8 +1088,8 @@ const menu=document.querySelector('.menu-btn'), nav=document.querySelector('.nav
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
 document.querySelector('#year').textContent=new Date().getFullYear();
-const links=[...nav.querySelectorAll('a')];
-const sections=links.map(a=>document.querySelector(a.hash)).filter(Boolean);
+const links=[...nav.querySelectorAll('a[href^="#"]')];
+const sections=links.map(a=>document.getElementById(a.hash.slice(1))).filter(Boolean);
 if('IntersectionObserver'in window){
  const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.hash==='#'+entry.target.id));}}},{rootMargin:'-20% 0px -65% 0px'});
  sections.forEach(section=>observer.observe(section));
