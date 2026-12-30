@@ -240,6 +240,63 @@
   font-size: 16px;
   line-height: 1.8;
 }
+/* PERSONAL PHOTO LIGHTBOX */
+
+.photo-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.photo-lightbox {
+  max-width: min(92vw, 950px);
+  max-height: 92vh;
+  padding: 18px;
+  border: 1px solid #d8b3bf;
+  background: #fffaf6;
+  color: #793e52;
+  box-shadow: 0 15px 60px #0005;
+}
+
+.photo-lightbox::backdrop {
+  background: rgba(40, 20, 30, 0.85);
+}
+
+.photo-lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 75vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.lightbox-close {
+  display: block;
+  margin: 0 0 12px auto;
+  border: none;
+  background: transparent;
+  color: #793e52;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.lightbox-caption {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-style: italic;
+  margin: 15px 0 0;
+}
+
+.photo-open:focus-visible,
+.lightbox-close:focus-visible {
+  outline: 2px solid #a54c6d;
+  outline-offset: 4px;
+}
 </style>
 </head>
 <body>
@@ -956,6 +1013,61 @@ if('IntersectionObserver'in window){
 
   counters.forEach(counter => {
     countObserver.observe(counter);
+  });
+})();
+/* PERSONAL PHOTO LIGHTBOX */
+(() => {
+  if (!('HTMLDialogElement' in window)) return;
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'photo-lightbox';
+  dialog.setAttribute('aria-label', 'Photo preview');
+
+  dialog.innerHTML = `
+    <button type="button" class="lightbox-close"
+      aria-label="Close photo">&times;</button>
+    <img alt="">
+    <p class="lightbox-caption"></p>
+  `;
+
+  document.body.appendChild(dialog);
+
+  const largeImage = dialog.querySelector('img');
+  const caption = dialog.querySelector('.lightbox-caption');
+  const closeButton = dialog.querySelector('.lightbox-close');
+
+  document.querySelectorAll('.personal-photo').forEach(photo => {
+    const image = photo.querySelector('img');
+    const text = photo.querySelector('figcaption');
+
+    if (!image) return;
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'photo-open';
+    button.setAttribute('aria-label', 'View ' + image.alt);
+
+    image.before(button);
+    button.appendChild(image);
+
+    button.addEventListener('click', () => {
+      largeImage.src = image.currentSrc || image.src;
+      largeImage.alt = image.alt;
+      caption.textContent = text?.textContent || '';
+
+      dialog.showModal();
+      closeButton.focus();
+    });
+  });
+
+  closeButton.addEventListener('click', () => {
+    dialog.close();
+  });
+
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) {
+      dialog.close();
+    }
   });
 })();
 </script>
