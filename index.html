@@ -406,6 +406,37 @@
     transition: none;
   }
 }
+
+/* MOBILE GALLERY OPTIMIZATION */
+
+@media (min-width: 360px) and (max-width: 480px) {
+  .personal-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 100%;
+    gap: 24px 14px;
+    padding: 10px 4px;
+  }
+
+  .personal-photo {
+    padding: 7px 7px 12px;
+  }
+
+  .personal-photo::before {
+    width: 47px;
+    height: 18px;
+    top: -8px;
+  }
+
+  .personal-photo figcaption {
+    font-size: 13px;
+    line-height: 1.4;
+    padding-top: 10px;
+  }
+
+  .gallery-heading {
+    margin-bottom: 30px;
+  }
+}
 </style>
 </head>
 <body>
