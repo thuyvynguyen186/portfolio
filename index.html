@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5d7df">
+<title>Your Name | Content Writer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+:root{--paper:#fffaf6;--blush:#fbe8eb;--pink:#f3cbd5;--rose:#a54c6d;--wine:#753b50;--ink:#45363a;--muted:#796970;--border:#d9a9b8;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}img{display:block;width:100%;height:auto}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15}h2{font-size:clamp(38px,4.4vw,61px);color:var(--wine)}h3{font-size:27px;color:var(--wine)}.wrap{width:min(1120px,calc(100% - 64px));margin:auto}.smallcaps{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--rose)}.muted{color:var(--muted)}.section{padding:90px 0}.section-head{margin-bottom:35px;display:flex;align-items:end;justify-content:space-between;gap:24px}.section-head p{max-width:380px;color:var(--muted)}.section-title p{margin-bottom:8px}.serif-italic{font-family:var(--serif);font-style:italic}.rule{height:1px;background:var(--border);width:100%}.btn{display:inline-flex;align-items:center;justify-content:center;gap:15px;min-height:48px;padding:11px 25px;border:1px solid var(--wine);border-radius:3px;background:var(--wine);color:white;transition:background .2s,transform .2s;font-size:14px;font-weight:600}.btn:hover{background:#985777;transform:translateY(-2px)}.btn.light{background:transparent;color:var(--wine)}.btn.light:hover{background:#fff7f9}.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #b95a80;outline-offset:4px}.tiny-flower{color:var(--rose);font-size:22px}.ribbon{position:relative;display:inline-block;width:66px;height:48px;color:#c57593;transform:rotate(-7deg);vertical-align:middle}.ribbon:before,.ribbon:after{content:"";position:absolute;top:5px;width:29px;height:23px;border:2px solid currentColor;background:linear-gradient(125deg,#fce3e9,#e8a0ba);border-radius:60% 40% 55% 45%;transform:rotate(18deg);left:3px;box-shadow:inset 4px 2px 0 #fbe0e9}.ribbon:after{left:auto;right:3px;transform:rotate(-18deg);border-radius:40% 60% 45% 55%}.ribbon i{position:absolute;top:16px;left:28px;width:10px;height:13px;background:#ba6c8b;border-radius:4px;z-index:2}.ribbon b,.ribbon em{position:absolute;top:25px;left:20px;width:10px;height:24px;background:#e7a8be;border:1px solid currentColor;clip-path:polygon(0 0,100% 0,100% 100%,48% 79%,0 100%);transform:rotate(25deg)}.ribbon em{left:36px;transform:rotate(-25deg)}
+/* Header */
+.top{position:sticky;top:0;z-index:10;background:#fffaf6f7;border-bottom:1px solid #e9c7d0;backdrop-filter:blur(10px)}.nav-wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:30px}.brand{font:italic 28px var(--serif);letter-spacing:-.05em;color:var(--wine);white-space:nowrap}.brand span{font-size:19px;color:var(--rose)}.nav{display:flex;align-items:center;gap:30px;font-size:13px;font-weight:600}.nav a{padding:8px 0;position:relative}.nav a:hover,.nav a.active{color:var(--rose)}.nav a.active:after{content:"";position:absolute;bottom:3px;left:0;right:0;border-bottom:1px solid var(--rose)}.nav-contact{padding:8px 18px!important;border:1px solid var(--border);border-radius:3px;color:var(--wine)}.menu-btn{display:none;background:none;border:1px solid var(--border);border-radius:4px;color:var(--wine);padding:7px 13px}
+/* cover */
+.hero{position:relative;background:var(--pink);background-image:repeating-linear-gradient(90deg,#fff0f415 0 24px,#fff0f46b 24px 26px,#fff0f415 26px 48px);padding:39px 0 50px;overflow:hidden}.hero-panel{background:var(--paper);position:relative;padding:45px 65px 47px;border:1px solid #c38399;outline:1px solid #f8e4e9;outline-offset:6px;min-height:550px;display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:62px;box-shadow:0 12px 40px #91405f12}.hero-panel:before,.hero-panel:after{content:"";position:absolute;inset:12px;border:1px solid #e9c6d2;pointer-events:none}.hero-panel:after{inset:16px;border-style:dotted;border-color:#e4becb}.hero-copy{position:relative;z-index:1}.hero-copy .ribbon{margin-bottom:10px}.hero-copy .smallcaps{margin:0 0 14px}.hero h1{font-size:clamp(60px,7.3vw,100px);line-height:.98;letter-spacing:-.07em;max-width:660px;color:var(--wine)}.hero h1 i{display:block;color:var(--rose);font-weight:400;letter-spacing:-.08em}.hero-subtitle{font-size:17px;line-height:1.75;max-width:460px;margin:24px 0;color:var(--muted)}.hero-name{font-size:13px;color:var(--wine);font-weight:700;letter-spacing:.08em;margin-top:20px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.portrait-wrap{position:relative;display:flex;align-items:center;justify-content:center;padding:18px 0}.portrait{width:100%;max-width:300px;aspect-ratio:3/4;position:relative;background:#f2dce0;transform:rotate(4deg);padding:13px;border:1px solid #b9879d;box-shadow:12px 15px 0 #f6e3e8,16px 18px 0 #dbb7c4}.portrait:before,.portrait:after{content:"";position:absolute;inset:4px;border:1px solid #fff8fa;pointer-events:none}.portrait-inner{height:100%;width:100%;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 48% 46%,#fdf2f0 0%,#f8e5e6 55%,#e6b7c7 100%);border:1px solid #d39db0;text-align:center;padding:22px}.portrait-inner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.portrait-inner .monogram{font:italic 96px var(--serif);color:#b7758c;line-height:1;letter-spacing:-14px;transform:translateX(-6px);margin-bottom:18px}.portrait-inner p{color:var(--wine);font-size:12px}.portrait-caption{position:absolute;bottom:-11px;background:var(--paper);border:1px solid #e7c7d1;padding:8px 18px;font:italic 19px var(--serif);color:var(--wine);transform:rotate(-6deg);white-space:nowrap;box-shadow:0 3px 7px #72415811}.portrait-wrap>.ribbon{position:absolute;left:calc(50% + 81px);top:-5px;z-index:3;transform:rotate(14deg) scale(1.32)}.cover-footer{margin-top:23px;display:flex;justify-content:space-between;align-items:center;gap:18px;color:var(--wine);font-size:12px;letter-spacing:.07em}.cover-footer .serif-italic{font-size:16px}
+/* about */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:65px}.about-letter{background:#fbe5eb;border:1px solid var(--border);padding:35px;position:relative;box-shadow:7px 7px 0 #f2d5df}.about-letter:before{content:"";position:absolute;inset:8px;border:1px dotted #d8a1b6;pointer-events:none}.about-letter .ribbon{float:right;transform:rotate(8deg) scale(.85);margin:-8px -3px 5px 10px}.about-letter h3{margin-bottom:17px;font-size:35px}.about-letter p{margin-bottom:14px;font-size:15px}.contact-line{padding:10px 0;border-top:1px solid #e2b8c7;display:flex;justify-content:space-between;gap:12px;font-size:13px;overflow-wrap:anywhere}.contact-line span:first-child{font-weight:600;color:var(--wine)}.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.skill-column h3{margin-bottom:18px}.skill-column ul{padding:0;list-style:none;margin:0}.skill-column li{padding:10px 0;border-bottom:1px solid #ecd5db;display:flex;align-items:center;gap:10px;font-size:15px}.skill-column li:before{content:"✿";color:#bb7290;font-size:13px}.tools{margin-top:34px}.tools h3{margin-bottom:14px}.tags{display:flex;gap:7px;flex-wrap:wrap}.tag{display:inline-block;padding:5px 12px;background:#fbe7ec;border:1px solid #e8bccb;border-radius:30px;font-size:12px;color:var(--wine)}
+/* experience */
+.experience{background:#f8ecee;border-block:1px solid #eccbd3}.timeline{border-top:1px solid var(--border)}.timeline-item{display:grid;grid-template-columns:190px 1fr;gap:30px;padding:30px 0;border-bottom:1px solid var(--border)}.timeline-item h3{margin-bottom:7px}.timeline-item p{margin-top:9px}.date{font-size:14px;color:var(--wine);font-weight:600}.education-grid{margin-top:42px;display:grid;grid-template-columns:1fr 1fr;gap:30px}.paper-card{padding:22px 25px;background:var(--paper);border:1px solid var(--border)}.paper-card h3{margin:0 0 10px;font-size:23px}.paper-card p{font-size:14px;color:var(--muted)}
+/* showcase */
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}.project{border:1px solid var(--border);background:#fffdfb;min-width:0}.project-image{aspect-ratio:1.25;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:25px}.project-image:before{content:"";position:absolute;inset:12px;border:1px solid #b97b914f;pointer-events:none}.project-image:after{content:"";position:absolute;inset:16px;border:1px dotted #b97b9188;pointer-events:none}.project-image img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%}.project-image .title{position:relative;z-index:1;font:italic clamp(25px,3.2vw,43px)/1.05 var(--serif);color:var(--wine);max-width:92%}.project-image .mini{position:relative;z-index:1;letter-spacing:.17em;text-transform:uppercase;color:var(--rose);font-size:10px;margin-top:12px}.project-image.one{background:repeating-linear-gradient(90deg,#f9e3e9 0 18px,#f6d6e1 18px 20px,#f9e3e9 20px 36px)}.project-image.two{background:#f3d8df;background-image:radial-gradient(#c17c9a66 1px,transparent 1px);background-size:12px 12px}.project-image.three{background:#faeee3}.project-body{padding:21px}.project-body .smallcaps{font-size:10px;margin-bottom:8px}.project-body h3{margin-bottom:10px;font-size:25px}.project-body>p{font-size:14px;color:var(--muted);margin-bottom:18px}.project details{border-top:1px solid #e8cbd3;padding-top:14px}.project summary{cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:var(--wine);display:flex;justify-content:space-between;gap:10px}.project summary::-webkit-details-marker{display:none}.project summary:after{content:"+";font-size:18px;line-height:1}.project details[open] summary:after{content:"−"}.project dl{margin:16px 0 0;font-size:13px}.project dt{font-weight:700;color:var(--wine);margin-top:10px}.project dd{margin:3px 0 0;color:var(--muted)}.writing-note{border-top:1px solid var(--border);padding-top:22px;margin-top:35px;color:var(--muted);font-size:14px}.writing-note strong{color:var(--wine)}
+/* validation */
+.validation{background:#fbe5eb;border-block:1px solid #e8c1ce}.validation-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}.testimony{background:var(--paper);border:1px solid var(--border);padding:32px}.testimony h3{margin-bottom:18px}.testimony blockquote{margin:0 0 10px;font:italic 24px/1.45 var(--serif);color:var(--wine)}.testimony p{font-size:14px;color:var(--muted)}
+/* contact */
+.contact-section{text-align:center;padding:85px 0 95px}.contact-card{max-width:820px;margin:auto;border:1px solid var(--border);background:#fbe5eb;position:relative;padding:54px 35px;outline:1px solid #e9c5d1;outline-offset:6px}.contact-card:before{content:"";position:absolute;inset:10px;border:1px dotted #d4a2b6;pointer-events:none}.contact-card h2{max-width:650px;margin:auto;font-size:clamp(38px,5vw,64px)}.contact-card p{margin:20px auto;max-width:520px;color:var(--muted)}.contact-info{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:center;margin-top:24px;font-size:14px;color:var(--wine)}.contact-info span{border-bottom:1px solid var(--border)}footer{border-top:1px solid var(--border);padding:24px 0;color:var(--muted);font-size:12px}footer .wrap{display:flex;justify-content:space-between;gap:15px}
+@media(max-width:900px){.wrap{width:calc(100% - 40px)}.nav{gap:15px}.hero-panel{gap:24px;padding:40px}.hero h1{font-size:clamp(56px,8vw,82px)}.about-grid{gap:28px}.section{padding:70px 0}.projects-grid{gap:12px}.project-body{padding:15px}.section-head{align-items:start;flex-direction:column;gap:12px}}
+@media(max-width:650px){.wrap{width:calc(100% - 30px)}.nav-wrap{min-height:62px}.brand{font-size:25px}.menu-btn{display:block}.nav{display:none;position:absolute;top:100%;left:0;right:0;padding:14px 20px 22px;background:var(--paper);border-bottom:1px solid var(--border);flex-direction:column;align-items:stretch;gap:5px}.nav.open{display:flex}.nav a{padding:10px!important}.nav a.active:after{display:none}.hero{padding:26px 0 25px}.hero-panel{grid-template-columns:1fr;padding:35px 24px 37px;gap:28px;text-align:center}.hero-copy .ribbon{transform:scale(.8) rotate(-7deg)}.hero h1{font-size:clamp(52px,13vw,76px)}.hero-subtitle{font-size:15px;margin:20px auto}.hero-actions{justify-content:center}.portrait{max-width:208px}.portrait-wrap{margin-top:4px}.portrait-wrap>.ribbon{left:calc(50% + 64px);transform:rotate(14deg) scale(.94)}.portrait-inner .monogram{font-size:70px}.cover-footer{justify-content:center;text-align:center}.cover-footer>span:last-child{display:none}.section{padding:59px 0}.about-grid,.projects-grid,.education-grid,.validation-grid{grid-template-columns:1fr}.about-letter{padding:28px}.skills-grid{gap:16px}.skill-column h3{font-size:23px}.skill-column li{font-size:13px}.timeline-item{grid-template-columns:1fr;gap:9px;padding:22px 0}.project-image{aspect-ratio:1.45}.project-image .title{font-size:40px}.project-body{padding:20px}.contact-section{padding:60px 0 70px}.contact-card{padding:38px 22px}.contact-info{flex-direction:column;align-items:center}footer .wrap{align-items:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap nav-wrap">
+  <a class="brand" href="#home">your name<span> ♡</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+  <nav id="navigation" class="nav" aria-label="Main navigation">
+   <a href="#home" class="active">Home</a><a href="#about">About me</a><a href="#experience">Experience</a><a href="#work">My work</a><a href="#contact" class="nav-contact">Contact ↗</a>
+  </nav>
+ </div>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="wrap">
+  <div class="hero-panel">
+   <div class="hero-copy">
+    <span class="ribbon" aria-hidden="true"><i></i><b></b><em></em></span>
+    <p class="smallcaps">Content writer &amp; storyteller</p>
+    <h1>Words, with <i>a little heart.</i></h1>
+    <p class="hero-subtitle">Thoughtful writing, meaningful stories and a curious eye for the details that make ideas worth sharing.</p>
+    <p class="hero-name">YOUR NAME &nbsp;·&nbsp; CONTENT PORTFOLIO</p>
+    <div class="hero-actions">
+     <a class="btn" href="#work">Explore my work <span aria-hidden="true">↗</span></a>
+     <a class="btn light" href="#about">Get to know me</a>
+    </div>
+   </div>
+   <div class="portrait-wrap">
+    <span class="ribbon" aria-hidden="true"><i></i><b></b><em></em></span>
+    <div class="portrait">
+     <div class="portrait-inner">
+      <!-- Replace the placeholder below with <img src="assets/images/portrait.jpg" alt="Your Name"> -->
+      <div class="monogram" aria-hidden="true">yn</div>
+      <p>Your portrait goes here</p>
+     </div>
+    </div>
+    <span class="portrait-caption">nice to meet you!</span>
+   </div>
+  </div>
+  <div class="cover-footer"><span class="serif-italic">A little corner of my creative world.</span><span>SCROLL TO EXPLORE ↓</span></div>
+ </div>
+</section>
+<section class="section" id="about">
+ <div class="wrap">
+  <div class="section-head"><div class="section-title"><p class="smallcaps">The person behind the words</p><h2>About me</h2></div></div>
+  <div class="about-grid">
+   <article class="about-letter">
+    <span class="ribbon" aria-hidden="true"><i></i><b></b><em></em></span>
+    <h3>Hello, I'm<br><i>Your Name.</i></h3>
+    <p>[Add a short introduction about your journey as a writer, what you love about your work, and what makes your approach distinctive.]</p>
+    <p>[Describe your areas of interest and the value you bring to each project.]</p>
+    <div class="contact-line"><span>Email</span><span>[Your email]</span></div>
+    <div class="contact-line"><span>Phone</span><span>[Your phone]</span></div>
+    <div class="contact-line"><span>Location</span><span>[City, Vietnam]</span></div>
+    <div class="contact-line"><span>LinkedIn</span><span>[Your profile]</span></div>
+   </article>
+   <div>
+    <div class="skills-grid">
+     <div class="skill-column"><h3>Hard skills</h3><ul><li>Content writing</li><li>Research &amp; fact-checking</li><li>Storytelling</li><li>YouTube scriptwriting</li><li>Editing &amp; proofreading</li></ul></div>
+     <div class="skill-column"><h3>Soft skills</h3><ul><li>[Your soft skill]</li><li>[Your soft skill]</li><li>[Your soft skill]</li><li>[Your soft skill]</li></ul></div>
+    </div>
+    <div class="tools"><h3>My toolkit</h3><div class="tags"><span class="tag">[Tool 1]</span><span class="tag">[Tool 2]</span><span class="tag">[Tool 3]</span><span class="tag">[Tool 4]</span></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="section experience" id="experience">
+ <div class="wrap">
+  <div class="section-head"><div class="section-title"><p class="smallcaps">My journey</p><h2>Experience</h2></div></div>
+  <div class="timeline">
+   <article class="timeline-item"><div class="date">[Month Year – Present]</div><div><h3>[Company / Team]</h3><div class="smallcaps">Content Writer</div><p>[Describe your responsibilities, the type of content you produced, and your contribution to the team.]</p><p><strong>Key achievements:</strong> [Add verified metrics or outcomes.]</p></div></article>
+   <article class="timeline-item"><div class="date">[Month Year – Month Year]</div><div><h3>[Previous company]</h3><div class="smallcaps">[Position]</div><p>[Describe your main responsibilities and accomplishments.]</p></div></article>
+  </div>
+  <div class="education-grid">
+   <article class="paper-card"><h3>Education</h3><p>[Degree · University · Graduation year]</p></article>
+   <article class="paper-card"><h3>Certifications</h3><p>[Relevant course or certificate · Issuer · Year]</p></article>
+  </div>
+ </div>
+</section>
+<section class="section" id="work">
+ <div class="wrap">
+  <div class="section-head"><div class="section-title"><p class="smallcaps">Selected works</p><h2>A few things I've made.</h2></div><p>Explore the work, the thinking behind it, and the results.</p></div>
+  <div class="projects-grid">
+   <article class="project">
+    <div class="project-image one"><span class="title">YouTube<br>Scriptwriting</span><span class="mini">Writing sample</span></div>
+    <div class="project-body"><p class="smallcaps">[Project date]</p><h3>[Video / series title]</h3><p>[Short description of the project and its audience.]</p><details><summary>Read case study</summary><dl><dt>My role</dt><dd>[Your contribution]</dd><dt>Challenge</dt><dd>[What the project needed]</dd><dt>Solution</dt><dd>[Research, structure and approach]</dd><dt>Visuals / writing sample</dt><dd>[Add a link to the published video, script or screenshot]</dd><dt>Results</dt><dd>[Verified views, retention, feedback or other outcomes]</dd></dl></details></div>
+   </article>
+   <article class="project">
+    <div class="project-image two"><span class="title">Content<br>Project</span><span class="mini">Writing sample</span></div>
+    <div class="project-body"><p class="smallcaps">[Project date]</p><h3>[Project title]</h3><p>[Short introduction to the second project.]</p><details><summary>Read case study</summary><dl><dt>My role</dt><dd>[Your contribution]</dd><dt>Challenge</dt><dd>[Problem or objective]</dd><dt>Solution</dt><dd>[Your process and decisions]</dd><dt>Visuals / writing sample</dt><dd>[Add a real sample or link]</dd><dt>Results</dt><dd>[Verified outcome]</dd></dl></details></div>
+   </article>
+   <article class="project">
+    <div class="project-image three"><span class="title">Creative<br>Storytelling</span><span class="mini">Writing sample</span></div>
+    <div class="project-body"><p class="smallcaps">[Project date]</p><h3>[Project title]</h3><p>[Short description of another selected project.]</p><details><summary>Read case study</summary><dl><dt>My role</dt><dd>[Your contribution]</dd><dt>Challenge</dt><dd>[Problem or objective]</dd><dt>Solution</dt><dd>[Your creative approach]</dd><dt>Visuals / writing sample</dt><dd>[Add a real sample or link]</dd><dt>Results</dt><dd>[Verified outcome]</dd></dl></details></div>
+   </article>
+  </div>
+ </div>
+</section>
+<section class="section validation" id="recognition">
+ <div class="wrap">
+  <div class="section-head"><div class="section-title"><p class="smallcaps">Kind words &amp; milestones</p><h2>A little recognition.</h2></div></div>
+  <div class="validation-grid">
+   <article class="testimony"><h3>Testimonials</h3><blockquote>[An approved testimonial goes here.]</blockquote><p>[Name · Role · Organization]</p></article>
+   <article class="testimony"><h3>Awards &amp; activities</h3><p>[List a relevant achievement, award or extracurricular activity here. Hide this section if you do not have supporting items yet.]</p></article>
+  </div>
+ </div>
+</section>
+<section class="contact-section" id="contact">
+ <div class="wrap">
+  <div class="contact-card">
+   <span class="ribbon" aria-hidden="true"><i></i><b></b><em></em></span>
+   <h2>Let's write the <i>next chapter.</i></h2>
+   <p>Thank you for taking a look at my work. I'd love to connect and create something meaningful together.</p>
+   <!-- Replace the placeholders with actual links when you provide them. -->
+   <div class="contact-info"><span>[Your email]</span><span>[Your phone]</span><span>[Your LinkedIn]</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© <span id="year"></span> Your Name</span><a href="#home">Back to top ↑</a></div></footer>
+<script>
+const menu=document.querySelector('.menu-btn'), nav=document.querySelector('.nav');
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
+document.querySelector('#year').textContent=new Date().getFullYear();
+const links=[...nav.querySelectorAll('a')];
+const sections=links.map(a=>document.querySelector(a.hash)).filter(Boolean);
+if('IntersectionObserver'in window){
+ const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.hash==='#'+entry.target.id));}}},{rootMargin:'-20% 0px -65% 0px'});
+ sections.forEach(section=>observer.observe(section));
+}
+</script>
+</body>
+</html>
