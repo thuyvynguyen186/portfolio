@@ -138,7 +138,66 @@
   .personal-photo {
     transition: none;
   }
-}</style>
+}
+/* JOURNEY STATISTICS */
+.journey-stats {
+  margin-top: 34px;
+}
+
+.journey-stats h3 {
+  margin-bottom: 18px;
+  color: #793e52;
+  font-style: italic;
+}
+
+.journey-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.journey-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+  padding: 18px 12px;
+  background: #f8e5eb;
+  border: 1px solid #d8b3bf;
+  text-align: center;
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.journey-number {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  line-height: 1.2;
+  color: #793e52;
+}
+
+.journey-label {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #886b75;
+  line-height: 1.5;
+}
+
+@media (hover: hover) {
+  .journey-stat:hover {
+    transform: translateY(-4px);
+    box-shadow: 4px 5px 0 #e9cbd5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-stat {
+    transition: none;
+  }
+}
+
+</style>
 </head>
 <body>
 <header class="top">
@@ -243,6 +302,33 @@
     <span class="tag">ChatGPT</span>
     <span class="tag">Claude</span>
   </div>
+  <div class="journey-stats">
+  <h3>My journey in numbers.</h3>
+
+  <div class="journey-stats-grid">
+
+    <div class="journey-stat">
+      <span class="journey-number">73.9M</span>
+      <span class="journey-label">Combined channel views</span>
+    </div>
+
+    <div class="journey-stat">
+      <span class="journey-number">114K</span>
+      <span class="journey-label">Combined channel subscribers</span>
+    </div>
+
+    <div class="journey-stat">
+      <span class="journey-number">5</span>
+      <span class="journey-label">Media organizations</span>
+    </div>
+
+    <div class="journey-stat">
+      <span class="journey-number">3</span>
+      <span class="journey-label">YouTube channel projects</span>
+    </div>
+
+  </div>
+</div>
 </div>   </div>
   </div>
  </div>
