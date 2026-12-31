@@ -470,6 +470,20 @@
     margin-top: 28px;
   }
 }
+/* EXPERIENCE BULLET POINTS */
+#experience .timeline-item p:not(:has(> a)) {
+  position: relative;
+  padding-left: 18px;
+  margin-top: 10px;
+}
+
+#experience .timeline-item p:not(:has(> a))::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #a54c6d;
+  font-weight: 700;
+}
 </style>
 </head>
 <body>
