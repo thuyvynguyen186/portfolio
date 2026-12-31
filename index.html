@@ -484,6 +484,131 @@
   color: #a54c6d;
   font-weight: 700;
 }
+
+/* ===== PREMIUM PORTFOLIO EFFECTS ===== */
+
+/* 1. SHIMMER BUTTON */
+.btn,
+.next-section-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after,
+.next-section-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.btn:hover::after,
+.btn:focus-visible::after,
+.next-section-btn:hover::after,
+.next-section-btn:focus-visible::after {
+  animation: portfolioShimmer 0.9s ease;
+}
+
+@keyframes portfolioShimmer {
+  from { left: -100%; }
+  to { left: 150%; }
+}
+
+/* 2. TIMELINE PULSE */
+.timeline-item:first-child::before {
+  animation: portfolioPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes portfolioPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 5px #e9cbd5;
+  }
+
+  50% {
+    box-shadow: 0 0 0 10px #e9cbd540;
+  }
+}
+
+/* 3. FLOATING RIBBON */
+.hero-copy .ribbon,
+.about-letter .ribbon {
+  animation: portfolioRibbon 3.5s ease-in-out infinite;
+}
+
+@keyframes portfolioRibbon {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+/* 4. ANIMATED TITLE UNDERLINE */
+.section-title h2,
+.gallery-heading h2 {
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.section-title h2::after,
+.gallery-heading h2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 65px;
+  height: 2px;
+  background: #a54c6d;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s ease;
+}
+
+.gallery-heading h2::after {
+  left: calc(50% - 32.5px);
+  transform-origin: center;
+}
+
+.title-in-view h2::after {
+  transform: scaleX(1);
+}
+
+/* 5. MOBILE SHIMMER */
+@media (hover: none) {
+  .hero-actions .btn:first-child::after {
+    animation: portfolioShimmer 1.3s ease 1.5s backwards;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .timeline-item:first-child::before,
+  .hero-copy .ribbon,
+  .about-letter .ribbon,
+  .btn::after,
+  .next-section-btn::after {
+    animation: none !important;
+  }
+
+  .section-title h2::after,
+  .gallery-heading h2::after {
+    transform: scaleX(1);
+    transition: none;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1126,29 +1251,55 @@ const revealItems = document.querySelectorAll(
 
 const revealAnimations = new WeakMap();
 
+
 const revealObserver = new IntersectionObserver(entries => {
-entries.forEach(entry => {
-if (!entry.isIntersecting || entry.intersectionRatio < 0.1) return;
+  entries.forEach(entry => {
+    const element = entry.target;
+    const isVisible =
+      entry.isIntersecting &&
+      entry.intersectionRatio >= 0.1;
 
-const element = entry.target;
-const isHero = element.matches('.hero-copy');
+    if (element.matches('.section-head, .gallery-heading')) {
+      element.classList.toggle('title-in-view', isVisible);
+    }
 
-revealAnimations.get(element)?.cancel();
+    if (!isVisible || reducedMotion) return;
 
-const animation = element.animate(
-  [
-    { opacity: 0, translate: isHero ? '0 25px' : '0 30px' },
-    { opacity: 1, translate: '0 0' }
-  ],
-  {
-    duration: isHero ? 1000 : 850,
-    easing: isHero ? 'ease-out' : 'cubic-bezier(0.22, 1, 0.36, 1)'
-  }
-);
+    const isHero = element.matches('.hero-copy');
 
-revealAnimations.set(element, animation);
-});
+    /* Staggered project reveal */
+    const grid = element.parentElement;
+
+    const cardIndex =
+      grid?.classList.contains('projects-grid')
+        ? Array.from(grid.children).indexOf(element)
+        : 0;
+
+    revealAnimations.get(element)?.cancel();
+
+    const animation = element.animate(
+      [
+        {
+          opacity: 0,
+          translate: isHero ? '0 25px' : '0 30px'
+        },
+        {
+          opacity: 1,
+          translate: '0 0'
+        }
+      ],
+      {
+        duration: isHero ? 1000 : 850,
+        delay: Math.min(cardIndex * 150, 450),
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        fill: 'backwards'
+      }
+    );
+
+    revealAnimations.set(element, animation);
+  });
 }, { threshold: 0.1 });
+
 
 revealItems.forEach(item => {
 revealObserver.observe(item);
