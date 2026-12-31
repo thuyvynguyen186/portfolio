@@ -556,9 +556,12 @@
 }
 
 /* 4. ANIMATED TITLE UNDERLINE */
+
 .section-title h2,
 .gallery-heading h2 {
   position: relative;
+  display: inline-block;
+  max-width: 100%;
   padding-bottom: 12px;
 }
 
@@ -568,23 +571,37 @@
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 65px;
+  width: 100%;
   height: 2px;
   background: #a54c6d;
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.9s ease;
-}
-
-.gallery-heading h2::after {
-  left: calc(50% - 32.5px);
-  transform-origin: center;
 }
 
 .title-in-view h2::after {
-  transform: scaleX(1);
+  animation: fullUnderline 3s ease-in-out infinite;
 }
 
+@keyframes fullUnderline {
+  0% {
+    transform: scaleX(0);
+  }
+
+  40%, 80% {
+    transform: scaleX(1);
+  }
+
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-in-view h2::after {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
 /* 5. MOBILE SHIMMER */
 @media (hover: none) {
   .hero-actions .btn:first-child::after {
@@ -606,6 +623,85 @@
   .gallery-heading h2::after {
     transform: scaleX(1);
     transition: none;
+  }
+}
+
+/* ===== UNDERLINE FIX ===== */
+
+.section-title h2,
+.gallery-heading h2 {
+  display: inline-block;
+  max-width: 100%;
+  padding-bottom: 12px;
+}
+
+.section-title h2::after,
+.gallery-heading h2::after {
+  left: 0;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: none;
+}
+
+.title-in-view h2::after {
+  animation: underlineLoop 3s ease-in-out infinite;
+}
+
+@keyframes underlineLoop {
+  0% {
+    transform: scaleX(0);
+  }
+
+  40%, 75% {
+    transform: scaleX(1);
+  }
+
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+/* ===== STAGGERED PROJECT REVEAL ===== */
+
+.project-stagger-ready {
+  opacity: 0;
+  translate: 0 30px;
+}
+
+.project-stagger-ready.project-stagger-visible {
+  animation: projectCardReveal 0.6s ease-out both;
+  animation-delay: var(--project-delay, 0ms);
+}
+
+@keyframes projectCardReveal {
+  from {
+    opacity: 0;
+    translate: 0 30px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (max-width: 650px) {
+  .project-stagger-ready.project-stagger-visible {
+    animation-delay: 0ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-in-view h2::after {
+    animation: none;
+    transform: scaleX(1);
+  }
+
+  .project-stagger-ready {
+    opacity: 1;
+    translate: none;
+    animation: none !important;
   }
 }
 
@@ -1246,7 +1342,7 @@ if (!('IntersectionObserver' in window)) return;
 const revealItems = document.querySelectorAll(
 '.hero-copy, .section-head, .timeline-item, ' +
 '.journey-stat, .personal-photo, .gallery-heading, ' +
-'.section article, .contact-card'
+'.section article:not(.project), .contact-card'
 );
 
 const revealAnimations = new WeakMap();
@@ -1302,8 +1398,45 @@ const revealObserver = new IntersectionObserver(entries => {
 
 
 revealItems.forEach(item => {
-revealObserver.observe(item);
+  if (!item.matches('.projects-grid .project')) {
+    revealObserver.observe(item);
+  }
 });
+
+/* STAGGERED PROJECT ANIMATION */
+
+if (!reducedMotion) {
+  const projects = document.querySelectorAll(
+    '.projects-grid .project'
+  );
+
+  const projectObserver = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        entry.target.classList.toggle(
+          'project-stagger-visible',
+          entry.isIntersecting
+        );
+      });
+    },
+    { threshold: 0.2 }
+  );
+
+  projects.forEach(project => {
+    const index = Array.from(
+      project.parentElement.children
+    ).indexOf(project);
+
+    project.classList.add('project-stagger-ready');
+
+    project.style.setProperty(
+      '--project-delay',
+      `${index * 450}ms`
+    );
+
+    projectObserver.observe(project);
+  });
+}
 
   /* Animated statistics */
 const counters = document.querySelectorAll(
